@@ -1,0 +1,16 @@
+{
+  "name": "KAAMS Leave & Tour Register — GFGC Chamarajanagar",
+  "short_name": "KAAMS Leave",
+  "description": "Leave and tour accounting register for Teaching and Non-Teaching faculty, Government First Grade College, Chamarajanagar.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F3",
+  "theme_color": "#1F3A5F",
+  "orientation": "any",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

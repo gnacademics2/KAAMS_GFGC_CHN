@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KAAMS Leave &amp; Tour Register — GFGC Chamarajanagar</title>
+
+<!-- PWA: installable on desktop (Chrome/Edge) and Android (Chrome) -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1F3A5F">
+<meta name="description" content="Leave and tour register for Teaching and Non-Teaching faculty, GFGC Chamarajanagar.">
+
+<!-- Android / Chrome -->
+<meta name="mobile-web-app-capable" content="yes">
+
+<!-- iOS (Add to Home Screen; iOS ignores manifest.json) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KAAMS Leave">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+  :root{
+    --navy:#1F3A5F;
+    --navy-dark:#14283F;
+    --cream:#FAF8F3;
+    --paper:#FFFFFF;
+    --teal:#2F6F62;
+    --amber:#B8791A;
+    --red:#A5352A;
+    --line:#DDD6C7;
+    --ink:#2A2A28;
+    --ink-soft:#6B665C;
+    --font-display: 'Lora', Georgia, 'Times New Roman', serif;
+    --font-body: 'Inter', -apple-system, Segoe UI, Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap');
+
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--cream); color:var(--ink); font-family:var(--font-body); font-size:14px; }
+  .app{ display:flex; min-height:600px; }
+
+  .sidebar{ width:236px; background:var(--navy-dark); color:#EDEBE3; padding:22px 0; flex-shrink:0; }
+  .brand{ padding:0 20px 16px 20px; border-bottom:1px solid rgba(255,255,255,0.12); margin-bottom:14px;}
+  .brand-eyebrow{ font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.12em; color:#9BB0C7; text-transform:uppercase;}
+  .brand-title{ font-family:var(--font-display); font-size:19px; font-weight:700; margin-top:4px; line-height:1.2;}
+  .brand-sub{ font-size:10.5px; color:#9BA6B5; margin-top:6px; line-height:1.4;}
+
+  .global-controls{ padding:0 20px 16px 20px; border-bottom:1px solid rgba(255,255,255,0.12); margin-bottom:14px; }
+  .gc-label{ font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.1em; color:#9BB0C7; text-transform:uppercase; margin-bottom:6px; }
+  .segmented{ display:flex; background:rgba(255,255,255,0.06); border-radius:7px; padding:3px; margin-bottom:12px; }
+  .segmented button{ all:unset; flex:1; text-align:center; cursor:pointer; font-size:11px; font-weight:600; padding:6px 4px; border-radius:5px; color:#B9C2CC; }
+  .segmented button.active{ background:var(--teal); color:#fff; }
+  .year-row{ display:flex; gap:6px; align-items:center; }
+  .year-row select{ flex:1; background:rgba(255,255,255,0.08); color:#EDEBE3; border:1px solid rgba(255,255,255,0.18); font-family:var(--font-mono); font-size:12px; padding:6px 8px; border-radius:6px; }
+  .year-row select option{ color:#111; }
+  .icon-btn{ all:unset; cursor:pointer; width:26px; height:26px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.08); border-radius:6px; color:#EDEBE3; font-size:14px; }
+  .icon-btn:hover{ background:rgba(255,255,255,0.16); }
+
+  nav{ display:flex; flex-direction:column; gap:2px; padding:0 10px;}
+  nav button{ all:unset; cursor:pointer; padding:10px 12px; border-radius:6px; font-size:12.5px; font-weight:500; color:#D8D4C8; display:flex; align-items:center; gap:9px;}
+  nav button:hover{ background:rgba(255,255,255,0.06); }
+  nav button.active{ background:var(--teal); color:#fff; }
+  nav .num{ font-family:var(--font-mono); font-size:10px; opacity:0.7; width:14px;}
+
+  .sidebar-foot{ padding:16px 20px 0 20px; margin-top:16px; border-top:1px solid rgba(255,255,255,0.1);}
+  .sidebar-foot button{ all:unset; cursor:pointer; font-size:11px; color:#C79A7A; font-family:var(--font-mono);}
+  .sidebar-foot button:hover{ text-decoration:underline; }
+
+  main{ flex:1; padding:28px 34px; overflow-x:auto; }
+  .page-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:20px; flex-wrap:wrap; gap:10px;}
+  .page-title{ font-family:var(--font-display); font-size:24px; font-weight:700; color:var(--navy);}
+  .page-sub{ color:var(--ink-soft); font-size:12.5px; margin-top:3px;}
+  .status-pill{ font-family:var(--font-mono); font-size:10.5px; padding:4px 9px; border-radius:20px; background:#EAF2ED; color:var(--teal); border:1px solid #C6DED2; white-space:nowrap;}
+
+  .card{ background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:18px;}
+  .card h3{ font-family:var(--font-display); font-size:15px; margin:0 0 12px 0; color:var(--navy);}
+  .grid{ display:grid; gap:14px; }
+  .grid.cols-4{ grid-template-columns:repeat(4,1fr); }
+  .grid.cols-3{ grid-template-columns:repeat(3,1fr); }
+  .grid.cols-2{ grid-template-columns:repeat(2,1fr); }
+
+  label{ display:block; font-size:11px; font-weight:600; color:var(--ink-soft); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.03em;}
+  input, select, textarea{ width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:6px; font-family:var(--font-body); font-size:13px; background:#FDFCFA; color:var(--ink);}
+  input:focus, select:focus, textarea:focus{ outline:2px solid var(--teal); outline-offset:1px; border-color:var(--teal);}
+  .field{ margin-bottom:0;}
+
+  .btn{ all:unset; cursor:pointer; padding:9px 16px; border-radius:6px; font-size:12.5px; font-weight:600; background:var(--teal); color:#fff; display:inline-flex; align-items:center; gap:6px;}
+  .btn:hover{ background:#255A4F; }
+  .btn.secondary{ background:transparent; color:var(--navy); border:1px solid var(--line); }
+  .btn.secondary:hover{ background:#F1EEE4; }
+  .btn.danger{ background:transparent; color:var(--red); border:1px solid #E3C6C2; }
+  .btn.danger:hover{ background:#FBF0EF; }
+  .btn.ghost{ background:transparent; color:var(--ink-soft); border:1px dashed var(--line); }
+  .btn.small{ padding:5px 10px; font-size:11px; }
+
+  table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+  th{ text-align:left; font-family:var(--font-mono); font-size:10px; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-soft); border-bottom:2px solid var(--line); padding:8px 10px; background:#F5F2E9; white-space:nowrap;}
+  td{ padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tr:hover td{ background:#FAF7EF; }
+  .empty{ text-align:center; color:var(--ink-soft); padding:26px; font-style:italic;}
+
+  .tag{ display:inline-block; padding:2px 8px; border-radius:20px; font-size:10.5px; font-weight:600; font-family:var(--font-mono);}
+  .tag.p0{ background:#E8EEF7; color:#2C5282; } .tag.p1{ background:#EAF2ED; color:#2F6F62; }
+  .tag.p2{ background:#F3EBDD; color:#8A5A22; } .tag.p3{ background:#F8E8E6; color:#A5352A; }
+  .tag.p4{ background:#EFE7F5; color:#6B3FA0; } .tag.p5{ background:#FCE8F0; color:#B22B6B; }
+  .tag.p6{ background:#E2F1F7; color:#1E6E8C; } .tag.p7{ background:#EAF0FB; color:#31489A; }
+  .tag.p8{ background:#F6E4DD; color:#B0501E; } .tag.p9{ background:#EDF3E4; color:#4C7A20; }
+  .tag.p10{ background:#EFEFEF; color:#4A4A4A; }
+  .tag.cat-Teaching{ background:#E8EEF7; color:#2C5282; }
+  .tag.cat-NonTeaching{ background:#F3EBDD; color:#8A5A22; }
+  .tag.status-Approved{ background:#EAF2ED; color:#2F6F62;}
+  .tag.status-Pending{ background:#F8EFDD; color:#B8791A;}
+  .tag.status-Rejected{ background:#F8E8E6; color:#A5352A;}
+
+  .bal-bar-track{ width:100%; height:6px; background:#EDEAE0; border-radius:4px; overflow:hidden; margin-top:4px;}
+  .bal-bar-fill{ height:100%; background:var(--teal); }
+
+  .toolbar{ display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; margin-bottom:14px;}
+  .toolbar .field{ min-width:150px; flex:1; }
+
+  .kpi{ display:flex; flex-direction:column; gap:2px; }
+  .kpi .num{ font-family:var(--font-display); font-size:26px; font-weight:700; color:var(--navy); }
+  .kpi .lbl{ font-size:11px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.03em;}
+  .kpi .sub{ font-size:10.5px; color:var(--ink-soft); margin-top:2px; }
+
+  .note{ font-size:11.5px; color:var(--ink-soft); font-style:italic; margin-top:8px; }
+  .divider{ height:1px; background:var(--line); margin:16px 0; }
+  .actions-col{ white-space:nowrap; }
+  ::placeholder{ color:#B5AF9E; }
+  .form-title-row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .edit-banner{ background:#F8EFDD; border:1px solid #E9D6A8; color:#8A5A22; font-size:11.5px; padding:6px 10px; border-radius:6px; margin-bottom:12px; }
+
+  /* Inline modal (replaces browser confirm()) */
+  .modal-overlay{ position:fixed; inset:0; background:rgba(20,18,14,0.45); display:flex; align-items:center; justify-content:center; z-index:1000; }
+  .modal-box{ background:var(--paper); border-radius:10px; padding:22px 24px; max-width:400px; width:90%; box-shadow:0 12px 32px rgba(0,0,0,0.25); }
+  .modal-box p{ font-size:13.5px; color:var(--ink); line-height:1.5; margin:0 0 18px 0; }
+  .modal-actions{ display:flex; justify-content:flex-end; gap:8px; }
+
+  /* Toast (replaces browser alert()) */
+  .toast-stack{ position:fixed; top:18px; right:18px; z-index:1100; display:flex; flex-direction:column; gap:8px; }
+  .toast{ background:var(--navy-dark); color:#fff; padding:10px 16px; border-radius:8px; font-size:12.5px; box-shadow:0 6px 18px rgba(0,0,0,0.22); max-width:320px; animation:toastIn 0.18s ease-out; }
+  .toast.warn{ background:#8A5A22; }
+  @keyframes toastIn{ from{ opacity:0; transform:translateY(-6px);} to{ opacity:1; transform:translateY(0);} }
+
+  /* Print-only DCE register */
+  #printArea{ display:none; }
+  @media print{
+    body *{ visibility:hidden; }
+    #printArea, #printArea *{ visibility:visible; }
+    #printArea{ display:block; position:absolute; top:0; left:0; width:100%; padding:20px; }
+    .no-print{ display:none !important; }
+  }
+  .print-head{ text-align:center; margin-bottom:14px; }
+  .print-head .college{ font-family:var(--font-display); font-size:18px; font-weight:700; }
+  .print-head .doc-title{ font-size:13px; margin-top:4px; text-transform:uppercase; letter-spacing:0.05em; }
+  .print-head .meta{ font-size:11.5px; color:var(--ink-soft); margin-top:4px; }
+  .print-table{ width:100%; border-collapse:collapse; margin-top:10px; }
+  .print-table th, .print-table td{ border:1px solid #999; padding:5px 7px; font-size:11px; }
+  .print-table th{ background:#EEE; font-family:var(--font-body); text-transform:none; letter-spacing:0; }
+  .print-section-title{ font-weight:700; font-size:12.5px; margin:16px 0 4px 0; text-transform:uppercase; }
+  .print-sign-row{ display:flex; justify-content:space-between; margin-top:46px; font-size:11.5px; }
+  .print-sign-row div{ text-align:center; width:220px; border-top:1px solid #333; padding-top:4px; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-eyebrow">KAAMS Coordinator Tool</div>
+      <div class="brand-title">Leave &amp; Tour<br/>Register</div>
+      <div class="brand-sub">Government First Grade College,<br/>Chamarajanagar</div>
+    </div>
+    <div class="global-controls" id="globalControls"></div>
+    <nav id="nav"></nav>
+    <div class="sidebar-foot">
+      <button id="resetBtn">↺ Reset all data</button>
+    </div>
+  </aside>
+
+  <main id="main"></main>
+</div>
+<div class="toast-stack" id="toastStack"></div>
+<div id="printArea"></div>
+
+<script>
+/* ======================= DEFAULT REFERENCE DATA ======================= */
+const DEFAULT_LEAVE_TYPES = [
+  { code:"CL",   name:"Casual Leave",              defaultAnnual:15, appliesTo:"All",         note:"Cannot be combined with other leave types except SCL; lapses if unused." },
+  { code:"EL",   name:"Earned Leave (Privilege)",  defaultAnnual:30, appliesTo:"All",         note:"Accumulates; subject to maximum accumulation ceiling per service rules." },
+  { code:"HPL",  name:"Half Pay Leave",            defaultAnnual:20, appliesTo:"All",         note:"Credited half-yearly; paid at half of pay+DA." },
+  { code:"ML",   name:"Medical / Commuted Leave",  defaultAnnual:0,  appliesTo:"All",         note:"Commuted from HPL on medical certificate, twice the number debited." },
+  { code:"SCL",  name:"Special Casual Leave",      defaultAnnual:0,  appliesTo:"All",         note:"For sports, blood donation, union/official duties per government orders." },
+  { code:"MAT",  name:"Maternity Leave",           defaultAnnual:0,  appliesTo:"All",         note:"As per service rules; sanctioned per instance, not annually credited." },
+  { code:"PAT",  name:"Paternity Leave",           defaultAnnual:0,  appliesTo:"All",         note:"As per service rules; sanctioned per instance." },
+  { code:"STU",  name:"Study Leave",               defaultAnnual:0,  appliesTo:"Teaching",    note:"Sanctioned for approved academic/research programmes." },
+  { code:"EOL",  name:"Extraordinary Leave (LWP)", defaultAnnual:0,  appliesTo:"All",         note:"Leave without pay; used when no other leave is available." },
+  { code:"COMP", name:"Compensatory Leave",        defaultAnnual:0,  appliesTo:"NonTeaching", note:"Granted for duty performed on holidays/off-days." },
+  { code:"VAC",  name:"Vacation",                  defaultAnnual:0,  appliesTo:"Teaching",    note:"Applicable to teaching staff per academic calendar; vacation department rules apply." },
+];
+const DEFAULT_TOUR_TYPES = [
+  { code:"OD",   name:"Official Duty",             appliesTo:"All", note:"General on-duty deputation for institutional work." },
+  { code:"CONF", name:"Conference / Seminar",       appliesTo:"All", note:"Attending or presenting at conferences, seminars, workshops." },
+  { code:"TRN",  name:"Training Programme",         appliesTo:"All", note:"Departmental / DCE / UGC sponsored training or refresher courses." },
+  { code:"EXM",  name:"Exam / Evaluation Duty",     appliesTo:"Teaching", note:"University examination, valuation, or invigilation duty." },
+  { code:"INSP", name:"Inspection / Official Meeting", appliesTo:"NonTeaching", note:"Administrative inspections, audits, or official meetings." },
+];
+const CATEGORIES = ["Teaching", "NonTeaching"];
+const CATEGORY_LABEL = { Teaching:"Teaching Faculty", NonTeaching:"Non-Teaching Faculty", All:"All Faculty" };
+
+const TABS = [
+  { id:"dashboard", label:"Dashboard" },
+  { id:"faculty",   label:"Faculty Master" },
+  { id:"types",     label:"Leave & Tour Types" },
+  { id:"balances",  label:"Leave Balances" },
+  { id:"leaves",    label:"Leave Register" },
+  { id:"tours",     label:"Tour / On-Duty Register" },
+  { id:"reports",   label:"Reports" },
+];
+
+/* ======================= STATE ======================= */
+let state = {
+  faculty: [],
+  leaveTypes: [],
+  tourTypes: [],
+  leaves: [],
+  tours: [],
+  balances: {},
+  years: [2026, 2027, 2028, 2029, 2030],
+  selectedYear: 2026,
+};
+let currentTab = "dashboard";
+let registryFilter = "All"; // "All" | "Teaching" | "NonTeaching"
+let editingLeaveType = null;
+let editingTourType = null;
+
+const KEY = "kaams_leave_app_state_v2";
+
+async function loadState(){
+  seedDemoData(); // safe fallback shown immediately even if storage is unavailable
+  try{
+    if(window.storage && typeof window.storage.get === "function"){
+      // Running inside the Claude.ai preview — use Claude's per-user storage.
+      const res = await window.storage.get(KEY, false);
+      if(res && res.value){
+        const parsed = JSON.parse(res.value);
+        if(parsed && Array.isArray(parsed.faculty)){
+          state = Object.assign({ years:[2026,2027,2028,2029,2030], selectedYear:2026 }, parsed);
+        }
+      }
+    } else if(window.localStorage){
+      // Running standalone (hosted / installed as an app) — use the browser's own storage.
+      const raw = localStorage.getItem(KEY);
+      if(raw){
+        const parsed = JSON.parse(raw);
+        if(parsed && Array.isArray(parsed.faculty)){
+          state = Object.assign({ years:[2026,2027,2028,2029,2030], selectedYear:2026 }, parsed);
+        }
+      }
+    }
+  }catch(e){
+    console.warn("Using demo data (no saved state found):", e && e.message);
+  }
+}
+async function saveState(){
+  try{
+    if(window.storage && typeof window.storage.set === "function"){
+      await window.storage.set(KEY, JSON.stringify(state), false);
+    } else if(window.localStorage){
+      localStorage.setItem(KEY, JSON.stringify(state));
+    }
+  }catch(e){ console.error("Save failed — changes will only persist for this session:", e); }
+}
+
+function seedDemoData(){
+  state.leaveTypes = DEFAULT_LEAVE_TYPES.map(t=>({...t}));
+  state.tourTypes = DEFAULT_TOUR_TYPES.map(t=>({...t}));
+  state.faculty = [
+    { id:"f1", name:"Dr. Ramesh Kumar", empId:"FAC-1023", category:"Teaching",    designation:"Associate Professor", dept:"Computer Science", doj:"2014-06-12" },
+    { id:"f2", name:"Prof. Sunita Rao",  empId:"FAC-1041", category:"Teaching",    designation:"Assistant Professor", dept:"Electronics",      doj:"2017-08-01" },
+    { id:"f3", name:"Dr. Manjunath H.",  empId:"FAC-1057", category:"Teaching",    designation:"Associate Professor", dept:"Mechanical",       doj:"2011-01-20" },
+    { id:"f4", name:"Smt. Lakshmi N.",   empId:"NT-2011",  category:"NonTeaching", designation:"Superintendent",      dept:"Administration",   doj:"2016-03-04" },
+    { id:"f5", name:"Sri. Basavaraj K.", empId:"NT-2032",  category:"NonTeaching", designation:"Attender",            dept:"Administration",   doj:"2019-11-15" },
+  ];
+  state.leaves = [
+    { id:"l1", facultyId:"f1", code:"CL", from:"2026-04-10", to:"2026-04-11", days:2, purpose:"Personal work", status:"Approved", approvedBy:"Principal" },
+    { id:"l2", facultyId:"f2", code:"ML", from:"2026-05-02", to:"2026-05-06", days:5, purpose:"Fever, medical certificate attached", status:"Approved", approvedBy:"Principal" },
+    { id:"l3", facultyId:"f3", code:"EL", from:"2026-06-15", to:"2026-06-24", days:10, purpose:"Vacation travel", status:"Pending", approvedBy:"" },
+    { id:"l4", facultyId:"f4", code:"CL", from:"2026-02-03", to:"2026-02-03", days:1, purpose:"Personal work", status:"Approved", approvedBy:"Principal" },
+    { id:"l5", facultyId:"f5", code:"COMP", from:"2026-03-22", to:"2026-03-22", days:1, purpose:"Worked on holiday (Republic Day office duty)", status:"Approved", approvedBy:"Principal" },
+  ];
+  state.tours = [
+    { id:"t1", facultyId:"f1", code:"CONF", from:"2026-03-18", to:"2026-03-19", destination:"Bengaluru", purpose:"DCE workshop on NEP implementation", orderNo:"DCE/OD/112/26", taDaClaimed:"Yes" },
+    { id:"t2", facultyId:"f4", code:"INSP", from:"2026-05-14", to:"2026-05-14", destination:"DCE Office, Mysuru", purpose:"Attendance audit meeting", orderNo:"GFGC/ADM/44/26", taDaClaimed:"No" },
+  ];
+  state.balances = {};
+  state.balances["f1|2026|CL"]  = {opening:0,  credited:15};
+  state.balances["f1|2026|EL"]  = {opening:12, credited:30};
+  state.balances["f1|2026|HPL"] = {opening:40, credited:20};
+  state.balances["f2|2026|CL"]  = {opening:0,  credited:15};
+  state.balances["f2|2026|EL"]  = {opening:5,  credited:30};
+  state.balances["f2|2026|HPL"] = {opening:18, credited:20};
+  state.balances["f3|2026|CL"]  = {opening:0,  credited:15};
+  state.balances["f3|2026|EL"]  = {opening:60, credited:30};
+  state.balances["f3|2026|HPL"] = {opening:90, credited:20};
+  state.balances["f4|2026|CL"]  = {opening:0,  credited:15};
+  state.balances["f4|2026|EL"]  = {opening:8,  credited:30};
+  state.balances["f4|2026|HPL"] = {opening:25, credited:20};
+  state.balances["f5|2026|CL"]  = {opening:0,  credited:15};
+  state.balances["f5|2026|EL"]  = {opening:20, credited:30};
+  state.balances["f5|2026|HPL"] = {opening:10, credited:20};
+  state.years = [2026, 2027, 2028, 2029, 2030];
+  state.selectedYear = 2026;
+}
+
+function uid(prefix){ return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+/* ---------- Inline notification helpers (replace alert / confirm) ---------- */
+function showToast(message, type){
+  const stack = document.getElementById("toastStack");
+  const t = document.createElement("div");
+  t.className = "toast" + (type==="warn" ? " warn" : "");
+  t.textContent = message;
+  stack.appendChild(t);
+  setTimeout(()=>{ t.remove(); }, 3800);
+}
+function showConfirm(message, onConfirm){
+  const overlay = document.createElement("div");
+  overlay.className = "modal-overlay";
+  overlay.innerHTML = `<div class="modal-box">
+    <p>${message}</p>
+    <div class="modal-actions">
+      <button class="btn secondary small" id="modalCancel">Cancel</button>
+      <button class="btn danger small" id="modalConfirm">Confirm</button>
+    </div>
+  </div>`;
+  document.body.appendChild(overlay);
+  overlay.querySelector("#modalCancel").onclick = ()=> overlay.remove();
+  overlay.querySelector("#modalConfirm").onclick = ()=>{ overlay.remove(); onConfirm(); };
+  overlay.addEventListener("click", (e)=>{ if(e.target===overlay) overlay.remove(); });
+}
+function hashCode(str){ let h=0; for(let i=0;i<str.length;i++){ h = (h*31 + str.charCodeAt(i))|0; } return Math.abs(h); }
+function paletteClass(code){ return "p" + (hashCode(String(code)) % 11); }
+
+function facultyName(id){ const f = state.faculty.find(x=>x.id===id); return f ? f.name : "(unknown)"; }
+function facultyById(id){ return state.faculty.find(x=>x.id===id); }
+function leaveTypeInfo(code){ return state.leaveTypes.find(t=>t.code===code) || {code, name:code, note:"", appliesTo:"All"}; }
+function tourTypeInfo(code){ return state.tourTypes.find(t=>t.code===code) || {code, name:code, note:"", appliesTo:"All"}; }
+function daysBetween(from, to){
+  if(!from || !to) return 0;
+  const d1 = new Date(from), d2 = new Date(to);
+  const diff = Math.round((d2-d1)/(1000*60*60*24)) + 1;
+  return diff > 0 ? diff : 0;
+}
+function getFilteredFaculty(cat){
+  const c = cat || registryFilter;
+  return state.faculty.filter(f => c==="All" || f.category===c);
+}
+function typesForCategory(list, category){
+  return list.filter(t => t.appliesTo==="All" || t.appliesTo===category);
+}
+function getBalance(facultyId, code, year){
+  const key = facultyId+"|"+year+"|"+code;
+  const b = state.balances[key] || {opening:0, credited:0};
+  const availed = state.leaves
+    .filter(l => l.facultyId===facultyId && l.code===code && l.status==="Approved" && new Date(l.from).getFullYear()===year)
+    .reduce((s,l)=>s+Number(l.days||0),0);
+  const total = Number(b.opening||0) + Number(b.credited||0);
+  return { opening:Number(b.opening||0), credited:Number(b.credited||0), availed, total, remaining: total-availed };
+}
+function setBalanceInput(facultyId, code, field, value, year){
+  const key = facultyId+"|"+year+"|"+code;
+  if(!state.balances[key]) state.balances[key] = {opening:0, credited:0};
+  state.balances[key][field] = Number(value)||0;
+  saveState();
+}
+
+/* ======================= RENDER: SHELL ======================= */
+function render(){
+  renderGlobalControls();
+  renderNav();
+  const main = document.getElementById("main");
+  main.innerHTML = "";
+  if(currentTab==="dashboard") renderDashboard(main);
+  else if(currentTab==="faculty") renderFaculty(main);
+  else if(currentTab==="types") renderTypes(main);
+  else if(currentTab==="balances") renderBalances(main);
+  else if(currentTab==="leaves") renderLeaves(main);
+  else if(currentTab==="tours") renderTours(main);
+  else if(currentTab==="reports") renderReports(main);
+}
+
+function renderGlobalControls(){
+  const gc = document.getElementById("globalControls");
+  gc.innerHTML = `
+    <div class="gc-label">Registry</div>
+    <div class="segmented" id="segRegistry">
+      <button data-v="All" class="${registryFilter==="All"?"active":""}">All</button>
+      <button data-v="Teaching" class="${registryFilter==="Teaching"?"active":""}">Teaching</button>
+      <button data-v="NonTeaching" class="${registryFilter==="NonTeaching"?"active":""}">Non-Teach.</button>
+    </div>
+    <div class="gc-label">Leave Account Year</div>
+    <div class="year-row">
+      <select id="yearSelect">${state.years.map(y=>`<option value="${y}" ${y===state.selectedYear?"selected":""}>${y}</option>`).join("")}</select>
+    </div>
+    <div class="year-row" style="margin-top:6px;">
+      <input id="newYearInput" type="number" min="2026" placeholder="e.g. ${Math.max(...state.years)+1}" style="padding:6px 8px; font-size:12px;"/>
+      <button class="icon-btn" id="addYearBtn" title="Add this year to the list">+</button>
+    </div>`;
+  gc.querySelectorAll("#segRegistry button").forEach(b=>{
+    b.onclick = ()=>{ registryFilter = b.dataset.v; render(); };
+  });
+  gc.querySelector("#yearSelect").onchange = (e)=>{
+    state.selectedYear = Number(e.target.value); saveState(); render();
+  };
+  gc.querySelector("#addYearBtn").onclick = ()=>{
+    const input = gc.querySelector("#newYearInput");
+    const y = parseInt(input.value, 10);
+    if(!y || y < 2026){ input.style.borderColor = "var(--red)"; input.placeholder = "Enter 2026 or later"; return; }
+    if(!state.years.includes(y)){ state.years.push(y); state.years.sort((a,b)=>a-b); }
+    state.selectedYear = y;
+    saveState(); render();
+  };
+}
+
+function renderNav(){
+  const nav = document.getElementById("nav");
+  nav.innerHTML = "";
+  TABS.forEach((t, i)=>{
+    const b = document.createElement("button");
+    b.className = t.id===currentTab ? "active" : "";
+    b.innerHTML = `<span class="num">${String(i+1).padStart(2,"0")}</span>${t.label}`;
+    b.onclick = ()=>{ currentTab=t.id; editingLeaveType=null; editingTourType=null; render(); };
+    nav.appendChild(b);
+  });
+}
+
+function pageHead(main, title, sub){
+  const div = document.createElement("div");
+  div.className = "page-head";
+  const count = getFilteredFaculty().length;
+  div.innerHTML = `<div><div class="page-title">${title}</div><div class="page-sub">${sub}</div></div>
+    <div class="status-pill">● ${count} ${CATEGORY_LABEL[registryFilter].toLowerCase()} — Year ${state.selectedYear}</div>`;
+  main.appendChild(div);
+}
+
+function categoryTag(cat){
+  return `<span class="tag cat-${cat}">${cat==="Teaching"?"Teaching":"Non-Teaching"}</span>`;
+}
+
+/* ---------- DASHBOARD ---------- */
+function renderDashboard(main){
+  pageHead(main, "Dashboard", `Government First Grade College, Chamarajanagar — Overview for ${state.selectedYear}`);
+
+  const faculty = getFilteredFaculty();
+  const teachingCount = state.faculty.filter(f=>f.category==="Teaching").length;
+  const ntCount = state.faculty.filter(f=>f.category==="NonTeaching").length;
+  const yearLeaves = state.leaves.filter(l => new Date(l.from).getFullYear()===state.selectedYear && faculty.some(f=>f.id===l.facultyId));
+  const yearTours = state.tours.filter(t => new Date(t.from).getFullYear()===state.selectedYear && faculty.some(f=>f.id===t.facultyId));
+  const totalLeaveDays = yearLeaves.filter(l=>l.status==="Approved").reduce((s,l)=>s+Number(l.days),0);
+  const pending = yearLeaves.filter(l=>l.status==="Pending").length;
+
+  const kpiCard = document.createElement("div");
+  kpiCard.className = "grid cols-4";
+  kpiCard.style.marginBottom = "18px";
+  const kpis = [
+    [faculty.length, "Faculty in view", `Teaching ${teachingCount} · Non-Teaching ${ntCount}`],
+    [totalLeaveDays, "Approved leave days", `Year ${state.selectedYear}`],
+    [pending, "Pending applications", `Year ${state.selectedYear}`],
+    [yearTours.length, "Tours / On-Duty entries", `Year ${state.selectedYear}`],
+  ];
+  kpis.forEach(([num,lbl,sub])=>{
+    const c = document.createElement("div");
+    c.className = "card kpi";
+    c.innerHTML = `<div class="num">${num}</div><div class="lbl">${lbl}</div><div class="sub">${sub}</div>`;
+    kpiCard.appendChild(c);
+  });
+  main.appendChild(kpiCard);
+
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `<h3>Leave type key ${registryFilter!=="All" ? "— applicable to "+CATEGORY_LABEL[registryFilter] : ""}</h3><div class="grid cols-2" id="legendGrid"></div>`;
+  main.appendChild(card);
+  const legendGrid = card.querySelector("#legendGrid");
+  const relevantTypes = registryFilter==="All" ? state.leaveTypes : typesForCategory(state.leaveTypes, registryFilter);
+  relevantTypes.forEach(t=>{
+    const row = document.createElement("div");
+    row.innerHTML = `<span class="tag ${paletteClass(t.code)}">${t.code}</span> <strong>${t.name}</strong>
+      <span class="note">(${t.appliesTo==="All"?"all staff":CATEGORY_LABEL[t.appliesTo]})</span>
+      <div class="note">${t.note}</div>`;
+    legendGrid.appendChild(row);
+  });
+
+  const card2 = document.createElement("div");
+  card2.className = "card";
+  card2.innerHTML = `<h3>Recent activity — ${state.selectedYear}</h3>`;
+  const recent = [...yearLeaves.map(l=>({...l,kind:"Leave"})), ...yearTours.map(t=>({...t,kind:"Tour"}))]
+    .sort((a,b)=> new Date(b.from) - new Date(a.from)).slice(0,8);
+  if(recent.length===0){
+    card2.innerHTML += `<div class="empty">No records yet for this registry / year.</div>`;
+  } else {
+    const tbl = document.createElement("table");
+    tbl.innerHTML = `<thead><tr><th>Kind</th><th>Faculty</th><th>Category</th><th>Type</th><th>From</th><th>To</th><th>Status</th></tr></thead>`;
+    const tbody = document.createElement("tbody");
+    recent.forEach(r=>{
+      const f = facultyById(r.facultyId) || {};
+      const tr = document.createElement("tr");
+      const cat = r.kind==="Leave" ? `<span class="tag ${paletteClass(r.code)}">${r.code}</span>` : `<span class="tag ${paletteClass(r.code)}">${r.code}</span>`;
+      tr.innerHTML = `<td>${r.kind}</td><td>${f.name||"—"}</td><td>${categoryTag(f.category)}</td><td>${cat}</td><td>${r.from}</td><td>${r.to}</td>
+        <td>${r.kind==="Leave" ? `<span class="tag status-${r.status}">${r.status}</span>` : `<span class="note">—</span>`}</td>`;
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    card2.appendChild(tbl);
+  }
+  main.appendChild(card2);
+}
+
+/* ---------- FACULTY MASTER ---------- */
+function renderFaculty(main){
+  pageHead(main, "Faculty Master", "Add and manage faculty — each record is tagged Teaching or Non-Teaching to keep the two registries separate");
+
+  const form = document.createElement("div");
+  form.className = "card";
+  form.innerHTML = `<h3>Add faculty</h3>
+    <div class="grid cols-4">
+      <div class="field"><label>Name</label><input id="nf_name" placeholder="Dr./Smt./Sri. First Last"/></div>
+      <div class="field"><label>Employee ID</label><input id="nf_emp" placeholder="FAC-XXXX / NT-XXXX"/></div>
+      <div class="field"><label>Category</label>
+        <select id="nf_cat"><option value="Teaching">Teaching</option><option value="NonTeaching">Non-Teaching</option></select>
+      </div>
+      <div class="field"><label>Designation</label><input id="nf_desig" placeholder="Assistant Professor / Superintendent / Attender"/></div>
+    </div>
+    <div class="grid cols-2" style="margin-top:12px;">
+      <div class="field"><label>Department / Section</label><input id="nf_dept" placeholder="Department or office section"/></div>
+      <div class="field"><label>Date of Joining</label><input id="nf_doj" type="date"/></div>
+    </div>
+    <div style="margin-top:12px;"><button class="btn" id="addFacultyBtn">+ Add faculty</button></div>`;
+  main.appendChild(form);
+  form.querySelector("#addFacultyBtn").onclick = ()=>{
+    const name = form.querySelector("#nf_name").value.trim();
+    const emp = form.querySelector("#nf_emp").value.trim();
+    const category = form.querySelector("#nf_cat").value;
+    const designation = form.querySelector("#nf_desig").value.trim();
+    const dept = form.querySelector("#nf_dept").value.trim();
+    const doj = form.querySelector("#nf_doj").value;
+    if(!name || !emp){ showToast("Name and Employee ID are required."); return; }
+    state.faculty.push({ id:uid("f"), name, empId:emp, category, designation, dept, doj });
+    saveState(); render();
+  };
+
+  const faculty = getFilteredFaculty();
+  const listCard = document.createElement("div");
+  listCard.className = "card";
+  listCard.innerHTML = `<h3>${CATEGORY_LABEL[registryFilter]} on record (${faculty.length})</h3>`;
+  if(faculty.length===0){
+    listCard.innerHTML += `<div class="empty">No faculty in this registry yet. Switch the "Registry" filter in the sidebar or add one above.</div>`;
+  } else {
+    const tbl = document.createElement("table");
+    tbl.innerHTML = `<thead><tr><th>Name</th><th>Category</th><th>Employee ID</th><th>Designation</th><th>Department</th><th>Date of Joining</th><th class="actions-col">Actions</th></tr></thead>`;
+    const tbody = document.createElement("tbody");
+    faculty.forEach(f=>{
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td><strong>${f.name}</strong></td><td>${categoryTag(f.category)}</td><td>${f.empId}</td><td>${f.designation||"—"}</td><td>${f.dept||"—"}</td><td>${f.doj||"—"}</td>
+        <td class="actions-col"><button class="btn danger small" data-id="${f.id}">Remove</button></td>`;
+      tr.querySelector("button").onclick = ()=>{
+        showConfirm(`Remove ${f.name} and all their leave/tour records?`, ()=>{
+          state.faculty = state.faculty.filter(x=>x.id!==f.id);
+          state.leaves = state.leaves.filter(x=>x.facultyId!==f.id);
+          state.tours = state.tours.filter(x=>x.facultyId!==f.id);
+          Object.keys(state.balances).forEach(k=>{ if(k.startsWith(f.id+"|")) delete state.balances[k]; });
+          saveState(); render();
+        });
+      };
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    listCard.appendChild(tbl);
+  }
+  main.appendChild(listCard);
+}
+
+/* ---------- MANAGE LEAVE & TOUR TYPES ---------- */
+function renderTypes(main){
+  pageHead(main, "Leave & Tour Types", "Add or modify the leave and tour categories tracked in this register");
+
+  // Leave types
+  const lCard = document.createElement("div");
+  lCard.className = "card";
+  const editingL = editingLeaveType ? state.leaveTypes.find(t=>t.code===editingLeaveType) : null;
+  lCard.innerHTML = `<div class="form-title-row"><h3 style="margin:0;">Leave types</h3></div>
+    ${editingL ? `<div class="edit-banner">Editing "${editingL.name}" (${editingL.code})</div>` : ""}
+    <div class="grid cols-4">
+      <div class="field"><label>Code</label><input id="lt_code" placeholder="e.g. CCL" value="${editingL?editingL.code:""}" ${editingL?"readonly":""}/></div>
+      <div class="field" style="grid-column:span 2;"><label>Name</label><input id="lt_name" placeholder="Full name of leave type" value="${editingL?editingL.name:""}"/></div>
+      <div class="field"><label>Default annual days</label><input id="lt_annual" type="number" value="${editingL?editingL.defaultAnnual:0}"/></div>
+    </div>
+    <div class="grid cols-2" style="margin-top:12px;">
+      <div class="field"><label>Applies to</label>
+        <select id="lt_applies">
+          <option value="All" ${editingL&&editingL.appliesTo==="All"?"selected":""}>All staff</option>
+          <option value="Teaching" ${editingL&&editingL.appliesTo==="Teaching"?"selected":""}>Teaching only</option>
+          <option value="NonTeaching" ${editingL&&editingL.appliesTo==="NonTeaching"?"selected":""}>Non-Teaching only</option>
+        </select>
+      </div>
+      <div class="field"><label>Note / rule reference</label><input id="lt_note" placeholder="Short note on eligibility or rule" value="${editingL?editingL.note:""}"/></div>
+    </div>
+    <div style="margin-top:12px; display:flex; gap:8px;">
+      <button class="btn" id="saveLeaveTypeBtn">${editingL?"Save changes":"+ Add leave type"}</button>
+      ${editingL ? `<button class="btn secondary" id="cancelLeaveTypeBtn">Cancel</button>` : ""}
+    </div>`;
+  main.appendChild(lCard);
+
+  lCard.querySelector("#saveLeaveTypeBtn").onclick = ()=>{
+    const code = lCard.querySelector("#lt_code").value.trim().toUpperCase();
+    const name = lCard.querySelector("#lt_name").value.trim();
+    const defaultAnnual = Number(lCard.querySelector("#lt_annual").value)||0;
+    const appliesTo = lCard.querySelector("#lt_applies").value;
+    const note = lCard.querySelector("#lt_note").value.trim();
+    if(!code || !name){ showToast("Code and name are required."); return; }
+    if(editingL){
+      Object.assign(editingL, { name, defaultAnnual, appliesTo, note });
+    } else {
+      if(state.leaveTypes.some(t=>t.code===code)){ showToast("A leave type with this code already exists."); return; }
+      state.leaveTypes.push({ code, name, defaultAnnual, appliesTo, note });
+    }
+    editingLeaveType = null;
+    saveState(); render();
+  };
+  if(editingL){
+    lCard.querySelector("#cancelLeaveTypeBtn").onclick = ()=>{ editingLeaveType = null; render(); };
+  }
+
+  const lTbl = document.createElement("table");
+  lTbl.style.marginTop = "14px";
+  lTbl.innerHTML = `<thead><tr><th>Code</th><th>Name</th><th>Default/yr</th><th>Applies to</th><th>Note</th><th class="actions-col">Actions</th></tr></thead>`;
+  const lTbody = document.createElement("tbody");
+  state.leaveTypes.forEach(t=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><span class="tag ${paletteClass(t.code)}">${t.code}</span></td><td>${t.name}</td><td>${t.defaultAnnual}</td>
+      <td>${t.appliesTo==="All"?"All staff":CATEGORY_LABEL[t.appliesTo]}</td><td>${t.note||"—"}</td>
+      <td class="actions-col"><button class="btn secondary small" data-act="edit">Edit</button> <button class="btn danger small" data-act="del">Delete</button></td>`;
+    tr.querySelector('[data-act="edit"]').onclick = ()=>{ editingLeaveType = t.code; render(); };
+    tr.querySelector('[data-act="del"]').onclick = ()=>{
+      const used = state.leaves.some(l=>l.code===t.code);
+      const msg = used ? `"${t.name}" is used in existing leave records. Delete anyway? (past records will keep showing the code)` : `Delete leave type "${t.name}"?`;
+      showConfirm(msg, ()=>{
+        state.leaveTypes = state.leaveTypes.filter(x=>x.code!==t.code);
+        saveState(); render();
+      });
+    };
+    lTbody.appendChild(tr);
+  });
+  lTbl.appendChild(lTbody);
+  lCard.appendChild(lTbl);
+
+  // Tour types
+  const tCard = document.createElement("div");
+  tCard.className = "card";
+  const editingT = editingTourType ? state.tourTypes.find(t=>t.code===editingTourType) : null;
+  tCard.innerHTML = `<div class="form-title-row"><h3 style="margin:0;">Tour / On-Duty types</h3></div>
+    ${editingT ? `<div class="edit-banner">Editing "${editingT.name}" (${editingT.code})</div>` : ""}
+    <div class="grid cols-3">
+      <div class="field"><label>Code</label><input id="tt_code" placeholder="e.g. FLD" value="${editingT?editingT.code:""}" ${editingT?"readonly":""}/></div>
+      <div class="field" style="grid-column:span 2;"><label>Name</label><input id="tt_name" placeholder="Full name of tour/duty type" value="${editingT?editingT.name:""}"/></div>
+    </div>
+    <div class="grid cols-2" style="margin-top:12px;">
+      <div class="field"><label>Applies to</label>
+        <select id="tt_applies">
+          <option value="All" ${editingT&&editingT.appliesTo==="All"?"selected":""}>All staff</option>
+          <option value="Teaching" ${editingT&&editingT.appliesTo==="Teaching"?"selected":""}>Teaching only</option>
+          <option value="NonTeaching" ${editingT&&editingT.appliesTo==="NonTeaching"?"selected":""}>Non-Teaching only</option>
+        </select>
+      </div>
+      <div class="field"><label>Note</label><input id="tt_note" placeholder="Short note" value="${editingT?editingT.note:""}"/></div>
+    </div>
+    <div style="margin-top:12px; display:flex; gap:8px;">
+      <button class="btn" id="saveTourTypeBtn">${editingT?"Save changes":"+ Add tour type"}</button>
+      ${editingT ? `<button class="btn secondary" id="cancelTourTypeBtn">Cancel</button>` : ""}
+    </div>`;
+  main.appendChild(tCard);
+
+  tCard.querySelector("#saveTourTypeBtn").onclick = ()=>{
+    const code = tCard.querySelector("#tt_code").value.trim().toUpperCase();
+    const name = tCard.querySelector("#tt_name").value.trim();
+    const appliesTo = tCard.querySelector("#tt_applies").value;
+    const note = tCard.querySelector("#tt_note").value.trim();
+    if(!code || !name){ showToast("Code and name are required."); return; }
+    if(editingT){
+      Object.assign(editingT, { name, appliesTo, note });
+    } else {
+      if(state.tourTypes.some(t=>t.code===code)){ showToast("A tour type with this code already exists."); return; }
+      state.tourTypes.push({ code, name, appliesTo, note });
+    }
+    editingTourType = null;
+    saveState(); render();
+  };
+  if(editingT){
+    tCard.querySelector("#cancelTourTypeBtn").onclick = ()=>{ editingTourType = null; render(); };
+  }
+
+  const tTbl = document.createElement("table");
+  tTbl.style.marginTop = "14px";
+  tTbl.innerHTML = `<thead><tr><th>Code</th><th>Name</th><th>Applies to</th><th>Note</th><th class="actions-col">Actions</th></tr></thead>`;
+  const tTbody = document.createElement("tbody");
+  state.tourTypes.forEach(t=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><span class="tag ${paletteClass(t.code)}">${t.code}</span></td><td>${t.name}</td>
+      <td>${t.appliesTo==="All"?"All staff":CATEGORY_LABEL[t.appliesTo]}</td><td>${t.note||"—"}</td>
+      <td class="actions-col"><button class="btn secondary small" data-act="edit">Edit</button> <button class="btn danger small" data-act="del">Delete</button></td>`;
+    tr.querySelector('[data-act="edit"]').onclick = ()=>{ editingTourType = t.code; render(); };
+    tr.querySelector('[data-act="del"]').onclick = ()=>{
+      const used = state.tours.some(x=>x.code===t.code);
+      const msg = used ? `"${t.name}" is used in existing tour records. Delete anyway?` : `Delete tour type "${t.name}"?`;
+      showConfirm(msg, ()=>{
+        state.tourTypes = state.tourTypes.filter(x=>x.code!==t.code);
+        saveState(); render();
+      });
+    };
+    tTbody.appendChild(tr);
+  });
+  tTbl.appendChild(tTbody);
+  tCard.appendChild(tTbl);
+}
+
+/* ---------- LEAVE BALANCES ---------- */
+function renderBalances(main){
+  pageHead(main, "Leave Balances", `Opening balance + credited entitlement, minus approved leave availed, for ${state.selectedYear}`);
+
+  const faculty = getFilteredFaculty();
+  if(faculty.length===0){
+    main.innerHTML += `<div class="card empty">No faculty in this registry yet. Add one from the Faculty Master tab.</div>`;
+    return;
+  }
+
+  const note = document.createElement("div");
+  note.className = "note";
+  note.style.marginBottom = "12px";
+  note.textContent = "Opening balance and credited entitlement are editable per faculty, per year — defaults come from Leave & Tour Types but must be verified against current KAAMS/service-rule figures.";
+  main.appendChild(note);
+
+  faculty.forEach(f=>{
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<h3>${f.name} ${categoryTag(f.category)} <span class="note">(${f.empId} · ${f.dept||"—"})</span></h3>`;
+    const types = typesForCategory(state.leaveTypes, f.category);
+    const tbl = document.createElement("table");
+    tbl.innerHTML = `<thead><tr><th>Type</th><th>Opening</th><th>Credited</th><th>Total</th><th>Availed</th><th>Remaining</th></tr></thead>`;
+    const tbody = document.createElement("tbody");
+    types.forEach(t=>{
+      const bal = getBalance(f.id, t.code, state.selectedYear);
+      const pct = bal.total>0 ? Math.min(100, Math.round((bal.availed/bal.total)*100)) : 0;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><span class="tag ${paletteClass(t.code)}">${t.code}</span> ${t.name}</td>
+        <td><input type="number" style="width:70px" value="${bal.opening}" data-fid="${f.id}" data-code="${t.code}" data-field="opening"/></td>
+        <td><input type="number" style="width:70px" value="${bal.credited}" data-fid="${f.id}" data-code="${t.code}" data-field="credited"/></td>
+        <td><strong>${bal.total}</strong></td>
+        <td>${bal.availed}</td>
+        <td><strong>${bal.remaining}</strong><div class="bal-bar-track"><div class="bal-bar-fill" style="width:${pct}%"></div></div></td>`;
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    card.appendChild(tbl);
+    main.appendChild(card);
+  });
+
+  main.querySelectorAll("input[data-fid]").forEach(inp=>{
+    inp.onchange = (e)=>{
+      setBalanceInput(e.target.dataset.fid, e.target.dataset.code, e.target.dataset.field, e.target.value, state.selectedYear);
+      render();
+    };
+  });
+}
+
+/* ---------- LEAVE REGISTER ---------- */
+function renderLeaves(main){
+  pageHead(main, "Leave Register", `Log and track leave applications for ${CATEGORY_LABEL[registryFilter]} — ${state.selectedYear}`);
+
+  const faculty = getFilteredFaculty();
+  const form = document.createElement("div");
+  form.className = "card";
+  form.innerHTML = `<h3>New leave application</h3>
+    <div class="grid cols-4">
+      <div class="field"><label>Faculty</label>
+        <select id="lv_fac">${faculty.map(f=>`<option value="${f.id}">${f.name} (${f.category==="Teaching"?"T":"NT"})</option>`).join("") || `<option value="">Add faculty first</option>`}</select>
+      </div>
+      <div class="field"><label>Leave type</label><select id="lv_code"></select></div>
+      <div class="field"><label>From date</label><input id="lv_from" type="date"/></div>
+      <div class="field"><label>To date</label><input id="lv_to" type="date"/></div>
+    </div>
+    <div class="grid cols-4" style="margin-top:12px;">
+      <div class="field"><label>Days (auto)</label><input id="lv_days" type="number" readonly/></div>
+      <div class="field" style="grid-column:span 2;"><label>Purpose / remarks</label><input id="lv_purpose" placeholder="Reason for leave"/></div>
+      <div class="field"><label>Status</label><select id="lv_status"><option>Approved</option><option>Pending</option><option>Rejected</option></select></div>
+    </div>
+    <div class="grid cols-2" style="margin-top:12px;">
+      <div class="field"><label>Approved by</label><input id="lv_appby" placeholder="Principal / HOD"/></div>
+    </div>
+    <div style="margin-top:12px;"><button class="btn" id="addLeaveBtn">+ Add to register</button></div>`;
+  main.appendChild(form);
+
+  const facSel = form.querySelector("#lv_fac"), codeSel = form.querySelector("#lv_code");
+  function refreshLeaveTypeOptions(){
+    const f = facultyById(facSel.value);
+    const types = f ? typesForCategory(state.leaveTypes, f.category) : state.leaveTypes;
+    codeSel.innerHTML = types.map(t=>`<option value="${t.code}">${t.code} — ${t.name}</option>`).join("");
+  }
+  refreshLeaveTypeOptions();
+  facSel.onchange = refreshLeaveTypeOptions;
+
+  const fromEl = form.querySelector("#lv_from"), toEl = form.querySelector("#lv_to"), daysEl = form.querySelector("#lv_days");
+  const recalcDays = ()=>{ daysEl.value = daysBetween(fromEl.value, toEl.value); };
+  fromEl.onchange = recalcDays; toEl.onchange = recalcDays;
+
+  form.querySelector("#addLeaveBtn").onclick = ()=>{
+    const facultyId = facSel.value;
+    if(!facultyId){ showToast("Add a faculty member first."); return; }
+    const code = codeSel.value;
+    const from = fromEl.value, to = toEl.value;
+    if(!from || !to){ showToast("From and To dates are required."); return; }
+    const days = daysBetween(from, to);
+    state.leaves.push({
+      id:uid("l"), facultyId, code, from, to, days,
+      purpose: form.querySelector("#lv_purpose").value.trim(),
+      status: form.querySelector("#lv_status").value,
+      approvedBy: form.querySelector("#lv_appby").value.trim(),
+    });
+    saveState(); render();
+  };
+
+  const toolbar = document.createElement("div");
+  toolbar.className = "toolbar";
+  toolbar.innerHTML = `
+    <div class="field"><label>Filter faculty</label>
+      <select id="f_fac"><option value="">All (${CATEGORY_LABEL[registryFilter]})</option>${faculty.map(f=>`<option value="${f.id}">${f.name}</option>`).join("")}</select>
+    </div>
+    <div class="field"><label>Filter type</label>
+      <select id="f_code"><option value="">All</option>${state.leaveTypes.map(t=>`<option value="${t.code}">${t.code}</option>`).join("")}</select>
+    </div>
+    <div class="field"><label>Filter status</label>
+      <select id="f_status"><option value="">All</option><option>Approved</option><option>Pending</option><option>Rejected</option></select>
+    </div>
+    <button class="btn secondary small" id="exportLeavesBtn">⬇ Export CSV</button>`;
+  main.appendChild(toolbar);
+
+  const listCard = document.createElement("div");
+  listCard.className = "card";
+  main.appendChild(listCard);
+
+  function currentRows(){
+    const fFac = toolbar.querySelector("#f_fac").value;
+    const fCode = toolbar.querySelector("#f_code").value;
+    const fStatus = toolbar.querySelector("#f_status").value;
+    const inRegistry = faculty.map(f=>f.id);
+    return state.leaves.filter(l =>
+      inRegistry.includes(l.facultyId) &&
+      new Date(l.from).getFullYear()===state.selectedYear &&
+      (!fFac || l.facultyId===fFac) && (!fCode || l.code===fCode) && (!fStatus || l.status===fStatus)
+    ).sort((a,b)=> new Date(b.from)-new Date(a.from));
+  }
+
+  function drawTable(){
+    const rows = currentRows();
+    listCard.innerHTML = `<h3>Applications (${rows.length}) — ${state.selectedYear}</h3>`;
+    if(rows.length===0){
+      listCard.innerHTML += `<div class="empty">No matching leave records for this registry / year.</div>`;
+      return;
+    }
+    const tbl = document.createElement("table");
+    tbl.innerHTML = `<thead><tr><th>Faculty</th><th>Category</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Purpose</th><th>Status</th><th>Approved by</th><th></th></tr></thead>`;
+    const tbody = document.createElement("tbody");
+    rows.forEach(l=>{
+      const f = facultyById(l.facultyId) || {};
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${f.name||"—"}</td><td>${categoryTag(f.category)}</td>
+        <td><span class="tag ${paletteClass(l.code)}">${l.code}</span></td>
+        <td>${l.from}</td><td>${l.to}</td><td>${l.days}</td>
+        <td>${l.purpose||"—"}</td>
+        <td><span class="tag status-${l.status}">${l.status}</span></td>
+        <td>${l.approvedBy||"—"}</td>
+        <td class="actions-col"><button class="btn danger small">Delete</button></td>`;
+      tr.querySelector("button").onclick = ()=>{
+        state.leaves = state.leaves.filter(x=>x.id!==l.id);
+        saveState(); drawTable();
+      };
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    listCard.appendChild(tbl);
+  }
+  toolbar.querySelectorAll("select").forEach(s=> s.onchange = drawTable);
+  toolbar.querySelector("#exportLeavesBtn").onclick = ()=>{
+    const rows = currentRows();
+    exportCSV(`leave_register_${registryFilter}_${state.selectedYear}.csv`,
+      ["Faculty","Category","Employee ID","Department","Leave Type","From","To","Days","Purpose","Status","Approved By"],
+      rows.map(l=>{
+        const f = facultyById(l.facultyId) || {};
+        return [f.name, f.category, f.empId, f.dept, leaveTypeInfo(l.code).name, l.from, l.to, l.days, l.purpose, l.status, l.approvedBy];
+      })
+    );
+  };
+  drawTable();
+}
+
+/* ---------- TOURS / ON-DUTY ---------- */
+function renderTours(main){
+  pageHead(main, "Tour / On-Duty Register", `Official duty travel for ${CATEGORY_LABEL[registryFilter]} — ${state.selectedYear} — used for TA/DA reconciliation`);
+
+  const faculty = getFilteredFaculty();
+  const form = document.createElement("div");
+  form.className = "card";
+  form.innerHTML = `<h3>New tour / on-duty entry</h3>
+    <div class="grid cols-4">
+      <div class="field"><label>Faculty</label>
+        <select id="tr_fac">${faculty.map(f=>`<option value="${f.id}">${f.name} (${f.category==="Teaching"?"T":"NT"})</option>`).join("") || `<option value="">Add faculty first</option>`}</select>
+      </div>
+      <div class="field"><label>Tour type</label><select id="tr_code"></select></div>
+      <div class="field"><label>From date</label><input id="tr_from" type="date"/></div>
+      <div class="field"><label>To date</label><input id="tr_to" type="date"/></div>
+    </div>
+    <div class="grid cols-3" style="margin-top:12px;">
+      <div class="field"><label>Destination</label><input id="tr_dest" placeholder="City / venue"/></div>
+      <div class="field"><label>Purpose</label><input id="tr_purpose" placeholder="Conference, workshop, meeting, etc."/></div>
+      <div class="field"><label>Order / reference no.</label><input id="tr_order" placeholder="e.g., DCE/OD/112/26"/></div>
+    </div>
+    <div class="grid cols-2" style="margin-top:12px;">
+      <div class="field"><label>TA/DA claimed</label><select id="tr_tada"><option>No</option><option>Yes</option><option>Pending</option></select></div>
+    </div>
+    <div style="margin-top:12px;"><button class="btn" id="addTourBtn">+ Add to register</button></div>`;
+  main.appendChild(form);
+
+  const facSel = form.querySelector("#tr_fac"), codeSel = form.querySelector("#tr_code");
+  function refreshTourTypeOptions(){
+    const f = facultyById(facSel.value);
+    const types = f ? typesForCategory(state.tourTypes, f.category) : state.tourTypes;
+    codeSel.innerHTML = types.map(t=>`<option value="${t.code}">${t.code} — ${t.name}</option>`).join("");
+  }
+  refreshTourTypeOptions();
+  facSel.onchange = refreshTourTypeOptions;
+
+  form.querySelector("#addTourBtn").onclick = ()=>{
+    const facultyId = facSel.value;
+    if(!facultyId){ showToast("Add a faculty member first."); return; }
+    const from = form.querySelector("#tr_from").value, to = form.querySelector("#tr_to").value;
+    if(!from || !to){ showToast("From and To dates are required."); return; }
+    state.tours.push({
+      id:uid("t"), facultyId, code: codeSel.value, from, to,
+      destination: form.querySelector("#tr_dest").value.trim(),
+      purpose: form.querySelector("#tr_purpose").value.trim(),
+      orderNo: form.querySelector("#tr_order").value.trim(),
+      taDaClaimed: form.querySelector("#tr_tada").value,
+    });
+    saveState(); render();
+  };
+
+  const toolbar = document.createElement("div");
+  toolbar.className = "toolbar";
+  toolbar.innerHTML = `
+    <div class="field"><label>Filter faculty</label>
+      <select id="ft_fac"><option value="">All (${CATEGORY_LABEL[registryFilter]})</option>${faculty.map(f=>`<option value="${f.id}">${f.name}</option>`).join("")}</select>
+    </div>
+    <div class="field"><label>Filter type</label>
+      <select id="ft_code"><option value="">All</option>${state.tourTypes.map(t=>`<option value="${t.code}">${t.code}</option>`).join("")}</select>
+    </div>
+    <button class="btn secondary small" id="exportToursBtn">⬇ Export CSV</button>`;
+  main.appendChild(toolbar);
+
+  const listCard = document.createElement("div");
+  listCard.className = "card";
+  main.appendChild(listCard);
+
+  function currentRows(){
+    const fFac = toolbar.querySelector("#ft_fac").value;
+    const fCode = toolbar.querySelector("#ft_code").value;
+    const inRegistry = faculty.map(f=>f.id);
+    return state.tours.filter(t =>
+      inRegistry.includes(t.facultyId) &&
+      new Date(t.from).getFullYear()===state.selectedYear &&
+      (!fFac || t.facultyId===fFac) && (!fCode || t.code===fCode)
+    ).sort((a,b)=> new Date(b.from)-new Date(a.from));
+  }
+
+  function drawTable(){
+    const rows = currentRows();
+    listCard.innerHTML = `<h3>Tour entries (${rows.length}) — ${state.selectedYear}</h3>`;
+    if(rows.length===0){
+      listCard.innerHTML += `<div class="empty">No tour records for this registry / year.</div>`;
+      return;
+    }
+    const tbl = document.createElement("table");
+    tbl.innerHTML = `<thead><tr><th>Faculty</th><th>Category</th><th>Type</th><th>From</th><th>To</th><th>Destination</th><th>Purpose</th><th>Order No.</th><th>TA/DA</th><th></th></tr></thead>`;
+    const tbody = document.createElement("tbody");
+    rows.forEach(t=>{
+      const f = facultyById(t.facultyId) || {};
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${f.name||"—"}</td><td>${categoryTag(f.category)}</td>
+        <td><span class="tag ${paletteClass(t.code)}">${t.code}</span></td>
+        <td>${t.from}</td><td>${t.to}</td><td>${t.destination||"—"}</td>
+        <td>${t.purpose||"—"}</td><td>${t.orderNo||"—"}</td><td>${t.taDaClaimed}</td>
+        <td class="actions-col"><button class="btn danger small">Delete</button></td>`;
+      tr.querySelector("button").onclick = ()=>{
+        state.tours = state.tours.filter(x=>x.id!==t.id);
+        saveState(); drawTable();
+      };
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    listCard.appendChild(tbl);
+  }
+  toolbar.querySelectorAll("select").forEach(s=> s.onchange = drawTable);
+  toolbar.querySelector("#exportToursBtn").onclick = ()=>{
+    const rows = currentRows();
+    exportCSV(`tour_register_${registryFilter}_${state.selectedYear}.csv`,
+      ["Faculty","Category","Employee ID","Department","Tour Type","From","To","Destination","Purpose","Order No.","TA/DA Claimed"],
+      rows.map(t=>{
+        const f = facultyById(t.facultyId) || {};
+        return [f.name, f.category, f.empId, f.dept, tourTypeInfo(t.code).name, t.from, t.to, t.destination, t.purpose, t.orderNo, t.taDaClaimed];
+      })
+    );
+  };
+  drawTable();
+}
+
+/* ---------- REPORTS ---------- */
+function renderReports(main){
+  pageHead(main, "Reports", `Generated summaries for ${CATEGORY_LABEL[registryFilter]} — Year ${state.selectedYear} — ready for Principal / DCE submission`);
+
+  const faculty = getFilteredFaculty();
+
+  // Report 0: Printable DCE-style register
+  const c0 = document.createElement("div");
+  c0.className = "card";
+  c0.innerHTML = `<h3>Printable leave register (for physical filing)</h3>
+    <p class="note" style="margin-top:0;">Formats the current registry and year as a signed paper register — opens your browser's print dialog, where you can print or "Save as PDF".</p>
+    <button class="btn" id="printRegBtn">🖨 Generate &amp; print register</button>`;
+  main.appendChild(c0);
+  c0.querySelector("#printRegBtn").onclick = ()=> printDCERegister(faculty);
+
+  // Report 1: Leave balance summary
+  const c1 = document.createElement("div");
+  c1.className = "card";
+  c1.innerHTML = `<h3>1. Leave balance summary — ${state.selectedYear}</h3>`;
+  const btn1 = document.createElement("button");
+  btn1.className = "btn secondary small"; btn1.textContent = "⬇ Export CSV"; btn1.style.marginBottom="10px";
+  c1.appendChild(btn1);
+  const allTypesInView = registryFilter==="All" ? state.leaveTypes : typesForCategory(state.leaveTypes, registryFilter);
+  if(faculty.length===0){
+    c1.innerHTML += `<div class="empty">No faculty in this registry.</div>`;
+  } else {
+    const tbl = document.createElement("table");
+    tbl.innerHTML = `<thead><tr><th>Faculty</th><th>Category</th>${allTypesInView.map(t=>`<th>${t.code} rem.</th>`).join("")}</tr></thead>`;
+    const tbody = document.createElement("tbody");
+    faculty.forEach(f=>{
+      const relevant = typesForCategory(allTypesInView, f.category);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td><strong>${f.name}</strong></td><td>${categoryTag(f.category)}</td>` + allTypesInView.map(t=>{
+        if(!relevant.includes(t)) return `<td class="note">n/a</td>`;
+        return `<td>${getBalance(f.id,t.code,state.selectedYear).remaining}</td>`;
+      }).join("");
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    c1.appendChild(tbl);
+    btn1.onclick = ()=>{
+      exportCSV(`leave_balance_summary_${registryFilter}_${state.selectedYear}.csv`,
+        ["Faculty","Category","Employee ID","Department", ...allTypesInView.map(t=>t.code+" Remaining")],
+        faculty.map(f=>{
+          const relevant = typesForCategory(allTypesInView, f.category);
+          return [f.name, f.category, f.empId, f.dept, ...allTypesInView.map(t=> relevant.includes(t) ? getBalance(f.id,t.code,state.selectedYear).remaining : "n/a")];
+        })
+      );
+    };
+  }
+  main.appendChild(c1);
+
+  // Report 2: Leave-type-wise totals
+  const c2 = document.createElement("div");
+  c2.className = "card";
+  c2.innerHTML = `<h3>2. Leave availed by type — approved, ${state.selectedYear}</h3>`;
+  const tbl2 = document.createElement("table");
+  tbl2.innerHTML = `<thead><tr><th>Leave type</th><th>Applies to</th><th>Total instances</th><th>Total days availed</th></tr></thead>`;
+  const tbody2 = document.createElement("tbody");
+  const facIds = faculty.map(f=>f.id);
+  allTypesInView.forEach(t=>{
+    const rows = state.leaves.filter(l=>l.code===t.code && l.status==="Approved" && new Date(l.from).getFullYear()===state.selectedYear && facIds.includes(l.facultyId));
+    const days = rows.reduce((s,l)=>s+Number(l.days),0);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><span class="tag ${paletteClass(t.code)}">${t.code}</span> ${t.name}</td><td>${t.appliesTo==="All"?"All staff":CATEGORY_LABEL[t.appliesTo]}</td><td>${rows.length}</td><td>${days}</td>`;
+    tbody2.appendChild(tr);
+  });
+  tbl2.appendChild(tbody2);
+  c2.appendChild(tbl2);
+  main.appendChild(c2);
+
+  // Report 3: faculty-wise statement
+  const c3 = document.createElement("div");
+  c3.className = "card";
+  c3.innerHTML = `<h3>3. Faculty-wise leave &amp; tour statement</h3>
+    <div class="grid cols-2">
+      <div class="field"><label>Select faculty</label>
+        <select id="rep_fac">${faculty.map(f=>`<option value="${f.id}">${f.name} (${f.category==="Teaching"?"T":"NT"})</option>`).join("") || `<option value="">No faculty</option>`}</select>
+      </div>
+    </div>
+    <div style="margin-top:12px;"><button class="btn secondary small" id="rep_export">⬇ Export CSV</button></div>
+    <div id="rep_preview" style="margin-top:14px;"></div>`;
+  main.appendChild(c3);
+
+  function drawFacultyStatement(){
+    const fid = c3.querySelector("#rep_fac").value;
+    const preview = c3.querySelector("#rep_preview");
+    preview.innerHTML = "";
+    if(!fid) return;
+    const f = facultyById(fid);
+    const leaves = state.leaves.filter(l=>l.facultyId===fid && new Date(l.from).getFullYear()===state.selectedYear).sort((a,b)=>new Date(b.from)-new Date(a.from));
+    const tours = state.tours.filter(t=>t.facultyId===fid && new Date(t.from).getFullYear()===state.selectedYear).sort((a,b)=>new Date(b.from)-new Date(a.from));
+    const h = document.createElement("div");
+    h.innerHTML = `<div class="note" style="margin-bottom:8px;">${f.name} ${categoryTag(f.category)} — ${f.empId} — ${f.designation||""} — ${f.dept||""} — Year ${state.selectedYear}</div>`;
+    preview.appendChild(h);
+    if(leaves.length===0 && tours.length===0){
+      preview.innerHTML += `<div class="empty">No records for this faculty member in ${state.selectedYear}.</div>`;
+      return;
+    }
+    const tbl = document.createElement("table");
+    tbl.innerHTML = `<thead><tr><th>Kind</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Status / TA-DA</th></tr></thead>`;
+    const tbody = document.createElement("tbody");
+    leaves.forEach(l=>{
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>Leave</td><td><span class="tag ${paletteClass(l.code)}">${l.code}</span></td><td>${l.from}</td><td>${l.to}</td><td>${l.days}</td><td><span class="tag status-${l.status}">${l.status}</span></td>`;
+      tbody.appendChild(tr);
+    });
+    tours.forEach(t=>{
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>Tour</td><td><span class="tag ${paletteClass(t.code)}">${t.code}</span></td><td>${t.from}</td><td>${t.to}</td><td>${daysBetween(t.from,t.to)}</td><td>${t.taDaClaimed}</td>`;
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    preview.appendChild(tbl);
+  }
+  if(faculty.length){
+    c3.querySelector("#rep_fac").onchange = drawFacultyStatement;
+    drawFacultyStatement();
+    c3.querySelector("#rep_export").onclick = ()=>{
+      const fid = c3.querySelector("#rep_fac").value;
+      const f = facultyById(fid);
+      const leaves = state.leaves.filter(l=>l.facultyId===fid && new Date(l.from).getFullYear()===state.selectedYear);
+      const tours = state.tours.filter(t=>t.facultyId===fid && new Date(t.from).getFullYear()===state.selectedYear);
+      const rows = [
+        ...leaves.map(l=>["Leave", l.code, l.from, l.to, l.days, l.status, l.purpose]),
+        ...tours.map(t=>["Tour", t.code, t.from, t.to, daysBetween(t.from,t.to), t.taDaClaimed, t.purpose]),
+      ];
+      exportCSV(`${(f.name||"faculty").replace(/\s+/g,"_")}_${state.selectedYear}_statement.csv`,
+        ["Kind","Type","From","To","Days","Status/TA-DA","Purpose"], rows);
+    };
+  }
+}
+
+/* ---------- PRINTABLE DCE-STYLE REGISTER ---------- */
+function printDCERegister(faculty){
+  const printArea = document.getElementById("printArea");
+  const groups = registryFilter==="All"
+    ? [ {label:"Teaching Faculty", list: faculty.filter(f=>f.category==="Teaching")},
+        {label:"Non-Teaching Faculty", list: faculty.filter(f=>f.category==="NonTeaching")} ]
+    : [ {label: CATEGORY_LABEL[registryFilter], list: faculty} ];
+
+  let html = `
+    <div class="print-head">
+      <div class="college">GOVERNMENT FIRST GRADE COLLEGE, CHAMARAJANAGAR</div>
+      <div class="doc-title">Leave &amp; Tour Register — ${CATEGORY_LABEL[registryFilter]} — Year ${state.selectedYear}</div>
+      <div class="meta">Generated on ${new Date().toLocaleDateString("en-IN", {day:"2-digit", month:"long", year:"numeric"})} · KAAMS Coordinator</div>
+    </div>`;
+
+  groups.forEach(g=>{
+    html += `<div class="print-section-title">${g.label}</div>`;
+    if(g.list.length===0){
+      html += `<div class="note">No faculty on record.</div>`;
+      return;
+    }
+    html += `<table class="print-table"><thead><tr>
+      <th>Sl.</th><th>Name</th><th>Emp. ID</th><th>Designation</th><th>Leave/Tour Type</th>
+      <th>From</th><th>To</th><th>Days</th><th>Purpose</th><th>Status</th><th>Sanctioning Authority</th><th>Signature</th>
+    </tr></thead><tbody>`;
+    let sl = 1;
+    g.list.forEach(f=>{
+      const leaves = state.leaves.filter(l=>l.facultyId===f.id && new Date(l.from).getFullYear()===state.selectedYear);
+      const tours = state.tours.filter(t=>t.facultyId===f.id && new Date(t.from).getFullYear()===state.selectedYear);
+      const entries = [
+        ...leaves.map(l=>({type:leaveTypeInfo(l.code).name, from:l.from, to:l.to, days:l.days, purpose:l.purpose, status:l.status, appby:l.approvedBy})),
+        ...tours.map(t=>({type:"Tour: "+tourTypeInfo(t.code).name, from:t.from, to:t.to, days:daysBetween(t.from,t.to), purpose:t.purpose, status:t.taDaClaimed+" TA/DA", appby:""})),
+      ].sort((a,b)=> new Date(a.from)-new Date(b.from));
+      if(entries.length===0){
+        html += `<tr><td>${sl++}</td><td>${f.name}</td><td>${f.empId}</td><td>${f.designation||"—"}</td>
+          <td colspan="8" class="note">No leave/tour records for ${state.selectedYear}</td></tr>`;
+      } else {
+        entries.forEach((e, idx)=>{
+          html += `<tr>
+            ${idx===0 ? `<td rowspan="${entries.length}">${sl}</td><td rowspan="${entries.length}">${f.name}</td><td rowspan="${entries.length}">${f.empId}</td><td rowspan="${entries.length}">${f.designation||"—"}</td>` : ""}
+            <td>${e.type}</td><td>${e.from}</td><td>${e.to}</td><td>${e.days}</td><td>${e.purpose||"—"}</td><td>${e.status}</td><td>${e.appby||"—"}</td><td></td>
+          </tr>`;
+        });
+        sl++;
+      }
+    });
+    html += `</tbody></table>`;
+  });
+
+  html += `<div class="print-sign-row">
+    <div>Prepared by (Attendance Coordinator)</div>
+    <div>Verified by (Principal)</div>
+  </div>`;
+
+  printArea.innerHTML = html;
+  window.print();
+}
+
+/* ---------- CSV EXPORT ---------- */
+function exportCSV(filename, headers, rows){
+  const esc = v => `"${String(v??"").replace(/"/g,'""')}"`;
+  const csv = [headers.map(esc).join(","), ...rows.map(r=>r.map(esc).join(","))].join("\n");
+  const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* ======================= INIT ======================= */
+document.getElementById("resetBtn").onclick = ()=>{
+  showConfirm("This clears all faculty, leave, tour, type and balance data stored in this app. Continue?", async ()=>{
+    state = { faculty:[], leaveTypes: DEFAULT_LEAVE_TYPES.map(t=>({...t})), tourTypes: DEFAULT_TOUR_TYPES.map(t=>({...t})), leaves:[], tours:[], balances:{}, years:[2026,2027,2028,2029,2030], selectedYear:2026 };
+    registryFilter = "All";
+    await saveState();
+    render();
+  });
+};
+
+loadState().then(render);
+
+// Register service worker only when served over http(s) — harmless no-op inside
+// the Claude.ai preview (which uses a sandboxed non-http origin) or file:// use.
+if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){
+  window.addEventListener("load", ()=>{
+    navigator.serviceWorker.register("sw.js").catch(()=>{ /* not hosted with sw.js alongside — ignore */ });
+  });
+}
+</script>
+</body>
+</html>
